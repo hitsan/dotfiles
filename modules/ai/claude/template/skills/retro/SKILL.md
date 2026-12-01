@@ -8,11 +8,11 @@ disable-model-invocation: true
 
 ループとレビューの結果を振り返り、残った問題を次のループに渡せる形にする。
 
-`BACKLOG.md`・`REVIEW.md` は `specs/<topic>/` のものを指す。`<topic>` は今の branch 名から `feature/`・`fix/` を除いたもの。`main` にいるときは `specs/*/` を一覧にして、人間に選んでもらう。
+`BACKLOG.md`・`REVIEW.md` は `specs/<topic>/` のものを指す。`<topic>` は `/build-next` の「用語」と同じ。`main` にいるときは `specs/*/` を一覧にして、人間に選んでもらう。
 
 ## 手順
 
-1. **要約**：`BACKLOG.md` の done / blocked / todo の件数、`git log` のタスクごとのマージ、`REVIEW.md` の結果を短く見せる。`REVIEW.md` が無ければ「先に `/review` を呼ぶと、できあがりを確かめられます」と添える。
+1. **要約**：`BACKLOG.md` の done / blocked / todo の件数、stack の層（`gh stack view`。マージ済みかどうかも）、`REVIEW.md` の結果を短く見せる。`REVIEW.md` が無ければ「先に `/review` を呼ぶと、できあがりを確かめられます」と添える。
 2. **blocked を立て直す**：`blocked` が残っていれば、下の「blocked を立て直す」を行う。
 3. **振り返り**：fail の理由やレビューで見つかったずれから、繰り返し起きた問題を 2〜3 点挙げ、次に SPEC やテストを書くときの注意として示す。
 4. **コミット**：変更があれば差分を見せ、OK をもらってコミットする。

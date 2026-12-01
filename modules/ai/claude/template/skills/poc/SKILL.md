@@ -26,8 +26,8 @@ disable-model-invocation: true
    3. **見せる**：SPEC.md の要点とタスク一覧（ID・やること・after）を表で見せる。「質問」が残っていれば 1 つずつ聞いて反映する。直しを言われたら反映する。
    4. **テスト**：各タスクの `test:` のテストが無ければ、タスクごとにテストの下書きを見せ、OK をもらってから `tests/` に書く。テストが何を確かめるかを 1 行で添える。人間が「自分で書く」と言ったものは一覧に残す。
    5. **設定**：「プロジェクト設定」を入れる。`.gitignore` に `specs/*/demo.html` が無ければ足す。
-   6. **branch**：今が `main`（デフォルト branch）なら、土台の branch を切る（`git checkout -b feature/<topic>`。要求がバグ修正なら `fix/<topic>`。`<topic>` は手順 1 で決めたもの）。既に土台の branch にいればそのまま使う。
-   7. **コミット**：`specs/<topic>/`・`tests/`・`.claude/settings.json`・`.gitignore` の差分を見せ、OK をもらってコミットする（`/build-next` は作業ツリーが clean でないと止まる）。リモートがあれば `git push -u origin <土台>` する。
+   6. **branch**：`gh stack --version` が失敗したら「`gh stack` 拡張を入れてください」と伝えて止まる。今が `main`（デフォルト branch）なら、`gh stack init feature/<topic>`（要求がバグ修正なら `fix/<topic>`。`<topic>` は手順 1 で決めたもの）で stack の一番下の branch を作る。既に stack の branch にいればそのまま使う。
+   7. **コミット**：`specs/<topic>/`・`tests/`・`.claude/settings.json`・`.gitignore` の差分を見せ、OK をもらってコミットする（`/build-next` は作業ツリーが clean でないと止まる）。リモートがあれば `gh stack push` する。
 4. **案内**：「ラウンド計画」を作り、「終了時の案内」を実際の数字で埋めて伝え、止まる。実装コードは書かない。
 
 ## デモの作り方
@@ -124,7 +124,7 @@ jq -s '.[0] as $cur | .[1] as $tpl | ($cur * ($tpl | del(.hooks))) | .hooks.PreT
 
 <ラウンド計画の表>
 
-branch: <土台>（タスクごとに <土台>-t<n>-<slug> を切り、<土台> への PR にする）
+stack: <土台>（タスクごとに <土台>-t<n>-<slug> を上に積む。1 層 = 1 PR）
 specs: specs/<topic>/
 
 1. 人間が書くテストがあれば書いてコミットする
@@ -136,6 +136,6 @@ specs: specs/<topic>/
    zellij の Ctrl+o は Claude Code と重なるので、Claude Code 側のキーを使うときは先に Ctrl+g でロックする
 3. ループはレビューを待たずに最後まで進む。タスクが終わるたびに PR と説明 artifact ができて通知が来るので、途中でもレビューする
    - PR に `OK` とコメント → レビュー済み
-   - PR に `修正: <内容>` とコメント → 次のラウンドで修正タスクになる
-4. 全部終わったら /review で未レビューの PR と未確認の完了条件を見て、main への PR をマージし、/retro で振り返る
+   - PR に `修正: <内容>` とコメント → 次のラウンドでその層を直し、上の層を載せ直す
+4. 全部終わったら /review で未レビューの PR と未確認の完了条件を見て、レビューした層から下から順にマージし、/retro で振り返る
 ```

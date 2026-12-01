@@ -11,9 +11,9 @@ model: sonnet
 
 ## 手順
 
-1. 渡されたパスの `SPEC.md` と担当タスク行（`test:` / `after:` / 前回の `fail:`）を読む。
-2. worktree の branch を、渡された名前に変える（`git branch -m <branch>`）。
-3. `test:` に書かれたテストが通るように実装する。
+1. 渡されたパスの `SPEC.md` と担当タスク行（`test:` / `after:` / 前回の `fail:`）、修正ならそのコメントを読む。
+2. worktree を渡された base に合わせ（`git reset --hard <base>`）、branch を渡された名前に変える（`git branch -m <branch>`）。
+3. `test:` に書かれたテストが通るように実装する。修正なら、コメントの内容を満たすように直す。
 4. テストを実行して通ることを確かめる。
 5. worktree 内でコミットする（メッセージにタスク ID を含める）。
 6. 下の形式で返す。
@@ -22,6 +22,7 @@ model: sonnet
 
 ```
 branch: <branch 名>
+base: <手順 2 で合わせたコミットの sha>
 worktree: <worktree のパス>
 変更: <変更ファイルと増減行数>
 判断したこと: <SPEC やタスクから決めきれず自分で決めたこと。1〜3 行。無ければ「なし」>
