@@ -1,9 +1,10 @@
-{ shell, ... }:
+{ pkgs, shell, ... }:
 {
   programs = {
     gh = {
       enable = true;
       gitCredentialHelper.enable = true;
+      extensions = [ pkgs.gh-stack ];
       settings = {
         git_protocol = "ssh";
       };
