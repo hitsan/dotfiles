@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 ループとレビューの結果を振り返り、残った問題を次のループに渡せる形にする。
 
+`BACKLOG.md`・`REVIEW.md` は `specs/<topic>/` のものを指す。`<topic>` は今の branch 名から `feature/`・`fix/` を除いたもの。`main` にいるときは `specs/*/` を一覧にして、人間に選んでもらう。
+
 ## 手順
 
 1. **要約**：`BACKLOG.md` の done / blocked / todo の件数、`git log` のタスクごとのマージ、`REVIEW.md` の結果を短く見せる。`REVIEW.md` が無ければ「先に `/review` を呼ぶと、できあがりを確かめられます」と添える。

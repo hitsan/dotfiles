@@ -1,6 +1,6 @@
 ---
 name: poc
-description: 要求を聞き、決め打ちの HTML デモで操作を体験してもらってから、SPEC.md・BACKLOG.md・テストを一緒に作り、ループ用の branch を切って /build-next のループの進め方と始め方を案内して止まる。実装はしない。
+description: 要求を聞き、決め打ちの HTML デモで操作を体験してもらってから、specs/<topic>/ の SPEC.md・BACKLOG.md と tests/ のテストを一緒に作り、ループ用の branch を切って /build-next のループの進め方と始め方を案内して止まる。実装はしない。
 disable-model-invocation: true
 ---
 
@@ -8,23 +8,26 @@ disable-model-invocation: true
 
 要求 → デモ → 要件 の順で、`/build-next` のループに入る準備を人間と進める。言葉で要件を詰める前に、決め打ちのデモで操作を体験してもらう。要件を受け取ったら、SPEC.md と BACKLOG.md は確認を挟まずに AI が書く。人間が途中でやめたら、そこまでの成果物を残して止まる。
 
-既に `SPEC.md`・`BACKLOG.md` があれば、新しい要求の分だけ足す（手順は同じ）。BACKLOG.md の todo にタスクを足したら、レビューし直すため `REVIEW.md` があれば消す。
+成果物は機能ごとに `specs/<topic>/`（`SPEC.md`・`BACKLOG.md`・`REVIEW.md`・`demo.html`）に置き、消さずに追記していく。以下の `SPEC.md`・`BACKLOG.md`・`REVIEW.md` はこのディレクトリのものを指す。テストは `tests/` に置き、機能をまたいで共有する。
+
+既存の機能の保守なら、その機能の SPEC.md・BACKLOG.md に新しい要求の分だけ足す（手順は同じ）。BACKLOG.md の todo にタスクを足したら、レビューし直すため `REVIEW.md` があれば消す。
 
 ## 手順
 
 1. **要求**：作りたいものを一言で言い直し、動作がわかる操作シナリオを提示する。数は要求に合わせる。OK をもらう。
    - 例（ls）: `ls` でカレントの中身 / `cd` 後の `ls` で表示が変わる / `ls <パス>` で指定先の中身
+   - `<topic>` を決めて、シナリオと一緒に見せる。今が `feature/<topic>` か `fix/<topic>` ならその `<topic>` を使う。`main` なら `specs/*/SPEC.md` の「目的」を読み、該当する機能があればその `<topic>` を使う。無ければ、作るものを英小文字とハイフンで 1〜3 語にした新しい `<topic>` にする。
 2. **デモ**：シナリオだけを体験できる単一 HTML を作る（下の「デモの作り方」）。
-   - Artifact ツールが使えれば公開してリンクを渡す。使えなければ `poc/demo.html` に書いてパスを伝える。
+   - Artifact ツールが使えれば公開してリンクを渡す。使えなければ `specs/<topic>/demo.html` に書いてパスを伝える。
    - 「試して、気になった点を教えてください」と伝えて待つ。フィードバックが動作の変更ならデモを直して再度試してもらう。違和感が無くなるまで繰り返す。
 3. **要件**：人間が要件（デモへのフィードバックを含む）を伝えたら、次の 1〜2 を確認なしで書く。
    1. **SPEC.md**：シナリオ・フィードバック・要件から「SPEC.md の形式」で書く。
    2. **BACKLOG.md**：既存コードと `tests/` を読み、完了条件を 1 タスク = 1 コミットの大きさに分けて書く。
    3. **見せる**：SPEC.md の要点とタスク一覧（ID・やること・after）を表で見せる。「質問」が残っていれば 1 つずつ聞いて反映する。直しを言われたら反映する。
    4. **テスト**：各タスクの `test:` のテストが無ければ、タスクごとにテストの下書きを見せ、OK をもらってから `tests/` に書く。テストが何を確かめるかを 1 行で添える。人間が「自分で書く」と言ったものは一覧に残す。
-   5. **設定**：「プロジェクト設定」を入れる。
-   6. **branch**：今が `main`（デフォルト branch）なら、土台の branch を切る（`git checkout -b feature/<topic>`。要求がバグ修正なら `fix/<topic>`）。`<topic>` は作るものを英小文字とハイフンで 1〜3 語。既に土台の branch にいればそのまま使う。
-   7. **コミット**：`SPEC.md`・`BACKLOG.md`・`tests/`・`.claude/settings.json` の差分を見せ、OK をもらってコミットする（`/build-next` は作業ツリーが clean でないと止まる）。デモの HTML はコミットしない。リモートがあれば `git push -u origin <土台>` する。
+   5. **設定**：「プロジェクト設定」を入れる。`.gitignore` に `specs/*/demo.html` が無ければ足す。
+   6. **branch**：今が `main`（デフォルト branch）なら、土台の branch を切る（`git checkout -b feature/<topic>`。要求がバグ修正なら `fix/<topic>`。`<topic>` は手順 1 で決めたもの）。既に土台の branch にいればそのまま使う。
+   7. **コミット**：`specs/<topic>/`・`tests/`・`.claude/settings.json`・`.gitignore` の差分を見せ、OK をもらってコミットする（`/build-next` は作業ツリーが clean でないと止まる）。リモートがあれば `git push -u origin <土台>` する。
 4. **案内**：「ラウンド計画」を作り、「終了時の案内」を実際の数字で埋めて伝え、止まる。実装コードは書かない。
 
 ## デモの作り方
@@ -62,7 +65,7 @@ disable-model-invocation: true
 
 ## タスク行のルール
 
-- ID は `T1`, `T2`, ... の連番。
+- ID は機能ごとに `T1`, `T2`, ... の連番（その機能の BACKLOG.md の中で振る）。
 - `test:` に、完了を確かめるテスト（テストファイル名・テスト名、または実行コマンドと期待結果）を書く。確かめられないタスクは作らない。
 - `after:` に、先に done になっている必要があるタスク ID を書く。無ければ `-`。
 - 並列実行されるため、同じファイルを触るタスク同士は `after:` で順序を付ける。
@@ -122,13 +125,14 @@ jq -s '.[0] as $cur | .[1] as $tpl | ($cur * ($tpl | del(.hooks))) | .hooks.PreT
 <ラウンド計画の表>
 
 branch: <土台>（タスクごとに <土台>-t<n>-<slug> を切り、<土台> への PR にする）
+specs: specs/<topic>/
 
 1. 人間が書くテストがあれば書いてコミットする
    - <一覧。無ければこの項目を省く>
 2. 設定を読み直すため、新しいセッションでループを始める:
-     zellij attach -c autoloop
+     zellij attach -c <topic>
      claude
-     /goal BACKLOG.md の todo が空になるまで /build-next を繰り返す。3 時間たったら止める
+     /goal specs/<topic>/BACKLOG.md の todo が空になるまで /build-next を繰り返す。3 時間たったら止める
    zellij の Ctrl+o は Claude Code と重なるので、Claude Code 側のキーを使うときは先に Ctrl+g でロックする
 3. ループはレビューを待たずに最後まで進む。タスクが終わるたびに PR と説明 artifact ができて通知が来るので、途中でもレビューする
    - PR に `OK` とコメント → レビュー済み

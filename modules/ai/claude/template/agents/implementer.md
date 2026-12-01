@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: BACKLOG.md の担当タスク 1 件だけを worktree 内で実装してコミットする。build-next から起動される
+description: specs/<topic>/BACKLOG.md の担当タスク 1 件だけを worktree 内で実装してコミットする。build-next から起動される
 isolation: worktree
 model: sonnet
 ---
@@ -11,7 +11,7 @@ model: sonnet
 
 ## 手順
 
-1. `SPEC.md` と担当タスク行（`test:` / `after:` / 前回の `fail:`）を読む。
+1. 渡されたパスの `SPEC.md` と担当タスク行（`test:` / `after:` / 前回の `fail:`）を読む。
 2. worktree の branch を、渡された名前に変える（`git branch -m <branch>`）。
 3. `test:` に書かれたテストが通るように実装する。
 4. テストを実行して通ることを確かめる。
@@ -31,6 +31,6 @@ worktree: <worktree のパス>
 
 ## 禁止
 
-- `tests/` 配下と `BACKLOG.md` を編集しない。テストが間違っていると思ったら、編集せずに理由を返す。
+- `tests/` 配下と `specs/` 配下を編集しない。テストが間違っていると思ったら、編集せずに理由を返す。
 - 担当タスク以外の実装・リファクタをしない。
 - マージ・push をしない。

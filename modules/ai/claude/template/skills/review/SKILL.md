@@ -10,6 +10,8 @@ disable-model-invocation: true
 
 PR のレビューはコメントで表す（`/build-next` と同じ）: `OK` で始まればレビュー済み、`修正:` で始まれば修正の依頼。
 
+`SPEC.md`・`BACKLOG.md`・`REVIEW.md` は `specs/<topic>/` のものを指す。`<topic>` は今の branch 名から `feature/`・`fix/` を除いたもの。
+
 ## 手順
 
 1. **読む**：`SPEC.md`・`BACKLOG.md`・`git log` と、今の branch（土台）へのマージ済み PR（`gh pr list --base <土台> --state merged --json number,title,comments`）を読む。どちらかのファイルが無ければ「先に `/poc` を呼んでください」と伝えて止まる。todo が残っていれば、その件数を伝えてから続ける。
@@ -21,7 +23,7 @@ PR のレビューはコメントで表す（`/build-next` と同じ）: `OK` �
    - リモートが無ければ、`git log` のタスクごとのマージコミットを見せ、修正の依頼は `from:` を付けずに todo に足す。
 4. **動かす**：SPEC.md の完了条件のうち、3 までのレビューで確かめていないものを 1 つずつ、本物の実装で実行して結果を見せる。
    - CLI なら実際のコマンドと出力。画面があれば起動して見せる。
-   - `/poc` のデモ（Artifact のリンクか `poc/demo.html`）が残っていれば、同じ操作のデモ側の結果と並べる。
+   - `/poc` のデモ（Artifact のリンクか `specs/<topic>/demo.html`）が残っていれば、同じ操作のデモ側の結果と並べる。
    - 人間にも実際に触ってもらうよう促す。
 5. **表にする**：完了条件ごとに `OK` / `ずれ` / `未確認` と、ずれの中身を表で示し、人間に判定してもらう。
 6. **戻す**：ずれごとに直し方を提案し、OK をもらって反映する。
