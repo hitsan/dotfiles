@@ -43,7 +43,8 @@
     "ponytail@ponytail": true,
     "typesafe@typesafe-ai": true,
     "natural-japanese@natural-japanese": true,
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "autoloop@hitsan": true
   },
   "extraKnownMarketplaces": {
     "claude-drawio-skill": {
@@ -68,6 +69,12 @@
       "source": {
         "source": "github",
         "repo": "coji/natural-japanese"
+      }
+    },
+    "hitsan": {
+      "source": {
+        "source": "github",
+        "repo": "hitsan/skills"
       }
     }
   },
