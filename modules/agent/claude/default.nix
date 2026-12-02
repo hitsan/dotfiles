@@ -1,4 +1,4 @@
-{ config, lib, home, shell, ... }:
+{ config, lib, pkgs, home, shell, ... }:
 let
   link = path: config.lib.file.mkOutOfStoreSymlink "${home}/dotfiles/modules/agent/claude/${path}";
 in
@@ -14,6 +14,8 @@ in
   home.file.".claude/settings.json".source = link "settings.json";
   home.file.".claude/keybindings.json".source = link "keybindings.json";
   home.file.".claude/statusline-command.sh".source = link "statusline-command.sh";
+  home.file.".claude/hooks".source = link "hooks";
+  home.packages = [ pkgs.jq pkgs.nixfmt ];
 
   home.sessionVariables.CLAUDE_CODE_PLUGIN_DIRS = lib.concatStringsSep ":" (
     map (mod: "${home}/dotfiles/modules/agent/claude/mods/${mod}") (
