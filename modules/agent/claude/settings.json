@@ -31,8 +31,7 @@
       "Bash(nix search:*)",
       "Bash(ghq:*)",
       "Bash(zellij action list-panes:*)",
-      "Bash(zellij action rename-tab:*)",
-      "Bash(zellij action dump-screen:*)"
+      "Bash(zellij action rename-tab:*)"
     ],
     "deny": [
       "Bash(rm -rf:*)",
