@@ -1,6 +1,6 @@
 { config, lib, home, shell, ... }:
 let
-  link = path: config.lib.file.mkOutOfStoreSymlink "${home}/dotfiles/modules/ai/claude/template/${path}";
+  link = path: config.lib.file.mkOutOfStoreSymlink "${home}/dotfiles/modules/ai/claude/${path}";
 in
 {
   nixpkgs.config.allowUnfreePredicate = pkg:
