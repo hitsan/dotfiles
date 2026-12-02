@@ -14,7 +14,6 @@ in
   home.file.".claude/settings.json".source = link "settings.json";
   home.file.".claude/keybindings.json".source = link "keybindings.json";
   home.file.".claude/statusline-command.sh".source = link "statusline-command.sh";
-  home.file.".claude/skills/archify".source = link "skills/archify";
 
   home.sessionVariables.CLAUDE_CODE_PLUGIN_DIRS = lib.concatStringsSep ":" (
     map (mod: "${home}/dotfiles/modules/ai/claude/mods/${mod}") (
