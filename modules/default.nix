@@ -5,7 +5,7 @@
     ./terminal
     ./editor
     ./git
-    ./ai
+    ./agent
     ./container
     ./lang
     ./cli
