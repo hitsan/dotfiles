@@ -22,7 +22,15 @@
       "Bash(head:*)",
       "Bash(tail:*)",
       "Bash(curl http://localhost:*)",
-      "Bash(curl http://127.0.0.1:*)"
+      "Bash(curl http://127.0.0.1:*)",
+      "Bash(git checkout:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh api:*)",
+      "Bash(home-manager build:*)",
+      "Bash(home-manager switch:*)",
+      "Bash(nix search:*)",
+      "Bash(ghq:*)",
+      "Bash(zellij action:*)"
     ],
     "deny": [
       "Bash(rm -rf:*)",
@@ -30,6 +38,9 @@
       "Bash(git reset --hard:*)",
       "Bash(git clean:*)",
       "Bash(sudo:*)"
+    ],
+    "ask": [
+      "Bash(gh pr merge:*)"
     ]
   },
   "statusLine": {
