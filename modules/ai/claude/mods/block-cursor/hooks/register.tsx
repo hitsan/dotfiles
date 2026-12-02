@@ -61,7 +61,6 @@ async function copy($: EngineInterface, c: Cursor | null, surface: Parameters<En
 // The pane is opened here, inside the press, so it counts as the person's and is placed at any width;
 // a slash command run from the press is queued and loses that. The owning mod's ui.render draws it by its id.
 const PANES = [
-  { id: 'autoloop-nav', title: 'autoloop', command: 'autoloop' },
   { id: 'artifact-nav', title: 'artifacts', command: 'artifact-nav' },
 ]
 // focus hands the pane the keys, for a pane whose hotkeys (artifact-nav's j/k/h/l) must answer at once.
@@ -150,7 +149,6 @@ export const register: Register = on => {
         </Box>
         <Box borderStyle="round" borderColor="cyan" paddingX={1} gap={2}>
           <Text dimColor>navi</Text>
-          <Button plain key="nav" hotkey="l" label="☰ loop" onPress={() => togglePane($, 'autoloop-nav', 'autoloop')} />
           <Button plain key="artifacts" hotkey="a" label="▤ artifacts" onPress={() => togglePane($, 'artifact-nav', 'artifacts', true)} />
         </Box>
       </Box>
