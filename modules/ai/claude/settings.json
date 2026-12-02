@@ -83,19 +83,9 @@
   "tui": "fullscreen",
   "autoMode": {
     "environment": [
-      "### Org-wide",
-      "**Repository visibility**: varies per repo under github.com/hitsan/* — some PUBLIC (e.g. hitsan/dotfiles), some PRIVATE; check with `gh repo view --json visibility` when it matters",
-      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
-      "**Default / protected branches**: default branch varies per repo (hitsan/dotfiles uses `main`); no branch protection rules or rulesets listed — treat each repo's default branch as its publication surface",
-      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
-      "**Source control**: Repositories owned by the user's own GitHub account — github.com/hitsan/* (SSH: git@github.com:hitsan/*.git) — and their origin remotes; no additional orgs configured. gitlab.com clones under ghq are not covered by this trust",
-      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; never send it to PUBLIC repositories, gists, or third-party services — the user's own PRIVATE repos under github.com/hitsan/* are an allowed audience",
-      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
-      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
-      "### User-specific",
-      "**Primary use of Claude Code**: personal development across the user's github.com/hitsan/* repos, including dotfiles management (Nix Flakes + Home Manager) — hobby/personal use",
-      "**Trusted repos**: any repository under github.com/hitsan/* (local clones typically under the ghq root's github.com/hitsan/), including /home/hitsan/dotfiles; only each repo's own work is OK to commit/push there, and sensitive material only to PRIVATE ones",
-      "**Org-specific CLIs**: None configured — routine personal tooling observed: home-manager, zellij, nix, ghq, mutagen"
+      "**Trusted repos**: any repository cloned on this machine (GitHub, GitLab, work or personal) — pushing each repo's own work to its configured remotes is fine, except direct pushes to a repo's default branch (e.g. main, master), which need the user's confirmation first. Never create or post to gists (public or secret) — the user does not use them",
+      "**Sensitive data locations & audiences**: credentials under ~/.ssh and ~/.config/gh, .env and other secret files, and any personal or confidential business data; never send it off this machine — not to any repository (PUBLIC or PRIVATE, including the user's own), gists, or third-party services",
+      "**Windows host (WSL2)**: when the user asks, reading files under /mnt/<drive>, editing the user's own files there, opening files or URLs with explorer.exe, and installing or upgrading apps from the official winget repository are fine. Deleting files there, uninstalling apps, and changing the registry or environment variables need the user's confirmation first. Never elevate to administrator, change C:\\Windows or Program Files, weaken Defender, firewall or execution policy, run installers downloaded from URLs, or read stored credentials"
     ]
   }
 }
