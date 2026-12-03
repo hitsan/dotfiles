@@ -39,7 +39,8 @@ JQ
     if grep -Eq "${p}git${args}commit([[:space:]]|$)" <<<"$seg"; then
       target=$dir
       [[ $seg =~ git[[:space:]]+-C[[:space:]]+([^[:space:]]+) ]] && target=$(resolve "$dir" "${BASH_REMATCH[1]}")
-      on_default_branch "$target" "git commit"
+      # A repo with no commits yet has nowhere else to branch from.
+      git -C "$target" rev-parse -q --verify HEAD >/dev/null && on_default_branch "$target" "git commit"
     fi
   done < <(jq -r "$strip" <<<"$input" | tr ';&|' '\n\n\n')
   exit 0
