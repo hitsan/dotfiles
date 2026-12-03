@@ -63,7 +63,6 @@
     "ppt-creator@daymade-skills": true,
     "typescript-lsp@claude-plugins-official": true,
     "draw-io@claude-drawio-skill": true,
-    "ponytail@ponytail": true,
     "typesafe@typesafe-ai": true,
     "natural-japanese@natural-japanese": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
@@ -74,12 +73,6 @@
       "source": {
         "source": "github",
         "repo": "little-hands/claude-drawio-skill"
-      }
-    },
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
       }
     },
     "typesafe-ai": {
