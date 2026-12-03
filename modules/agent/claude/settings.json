@@ -60,7 +60,6 @@
     "command": "sh ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "ppt-creator@daymade-skills": true,
     "typescript-lsp@claude-plugins-official": true,
     "draw-io@claude-drawio-skill": true,
     "typesafe@typesafe-ai": true,
