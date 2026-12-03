@@ -89,6 +89,13 @@
   "language": "日本語",
   "effortLevel": "high",
   "tui": "fullscreen",
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    }
+  },
   "autoMode": {
     "environment": [
       "**Trusted repos**: any repository cloned on this machine (GitHub, GitLab, work or personal) — pushing each repo's own work to its configured remotes is fine, except direct pushes to a repo's default branch (e.g. main, master), which need the user's confirmation first. Never create or post to gists (public or secret) — the user does not use them",
