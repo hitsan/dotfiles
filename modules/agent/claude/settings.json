@@ -63,7 +63,6 @@
     "typescript-lsp@claude-plugins-official": true,
     "draw-io@claude-drawio-skill": true,
     "typesafe@typesafe-ai": true,
-    "natural-japanese@natural-japanese": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "autoloop@hitsan": true
   },
@@ -78,12 +77,6 @@
       "source": {
         "source": "github",
         "repo": "typesafe-ai/skills"
-      }
-    },
-    "natural-japanese": {
-      "source": {
-        "source": "github",
-        "repo": "coji/natural-japanese"
       }
     },
     "hitsan": {
