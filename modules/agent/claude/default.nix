@@ -15,6 +15,7 @@ in
   home.file.".claude/keybindings.json".source = link "keybindings.json";
   home.file.".claude/statusline-command.sh".source = link "statusline-command.sh";
   home.file.".claude/hooks".source = link "hooks";
+  home.file.".claude/output-styles".source = link "output-styles";
 
   home.sessionVariables.CLAUDE_CODE_PLUGIN_DIRS = lib.concatStringsSep ":" (
     map (mod: "${home}/dotfiles/modules/agent/claude/mods/${mod}") (
