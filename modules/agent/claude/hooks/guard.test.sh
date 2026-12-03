@@ -55,6 +55,7 @@ check 0 "cd feature && commit"   "$(bash_in "$WORK/onmain" "cd $WORK/onfeature &
 check 2 "cd relative to cwd"     "$(bash_in "$WORK" 'cd onmain; git commit -m x')"
 check 0 "commit in message only" "$(bash_in "$WORK/onmain" 'git log --grep "git commit"')"
 check 0 "first commit in new repo" "$(bash_in "$WORK/newrepo" 'git commit -m init')"
+check 0 "edit in new repo"       "$(edit "$WORK/newrepo/a.nix")"
 check 0 "git commit-tree"        "$(bash_in "$WORK/onmain" 'git commit-tree HEAD^{tree}')"
 check 2 "edit on main"           "$(edit "$WORK/onmain/a.nix")"
 check 2 "write new dir on main"  "$(edit "$WORK/onmain/new/dir/a.nix")"

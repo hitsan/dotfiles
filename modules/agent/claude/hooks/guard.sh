@@ -4,6 +4,8 @@ block() { echo "blocked by guard hook: $1" >&2; exit 2; }
 command -v jq >/dev/null || block "jq not found"
 
 on_default_branch() {
+  # A repo with no commits yet has nowhere else to branch from.
+  git -C "$1" rev-parse -q --verify HEAD >/dev/null || return 0
   case "$(git -C "$1" branch --show-current 2>/dev/null)" in
     main | master) block "$2 on the default branch; create a branch first (git checkout -b feature/<topic>)" ;;
   esac
@@ -39,8 +41,7 @@ JQ
     if grep -Eq "${p}git${args}commit([[:space:]]|$)" <<<"$seg"; then
       target=$dir
       [[ $seg =~ git[[:space:]]+-C[[:space:]]+([^[:space:]]+) ]] && target=$(resolve "$dir" "${BASH_REMATCH[1]}")
-      # A repo with no commits yet has nowhere else to branch from.
-      git -C "$target" rev-parse -q --verify HEAD >/dev/null && on_default_branch "$target" "git commit"
+      on_default_branch "$target" "git commit"
     fi
   done < <(jq -r "$strip" <<<"$input" | tr ';&|' '\n\n\n')
   exit 0
