@@ -65,7 +65,8 @@
     "typesafe@typesafe-ai": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "autoloop@hitsan": true,
-    "tdd@hitsan": true
+    "tdd@hitsan": true,
+    "writing@hitsan": true
   },
   "extraKnownMarketplaces": {
     "claude-drawio-skill": {
