@@ -51,7 +51,12 @@
     "PreToolUse": [
       {
         "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
-        "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/guard.sh" }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/guard.sh"
+          }
+        ]
       }
     ]
   },
@@ -66,7 +71,8 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "autoloop@hitsan": true,
     "tdd@hitsan": true,
-    "writing@hitsan": true
+    "japanese@hitsan": true,
+    "tell@hitsan": true
   },
   "extraKnownMarketplaces": {
     "claude-drawio-skill": {
@@ -88,10 +94,9 @@
       }
     }
   },
-  "language": "日本語",
   "outputStyle": "Deliberate",
+  "language": "日本語",
   "effortLevel": "high",
-  "tui": "fullscreen",
   "pluginConfigs": {
     "cc-plugin-agents-md@builtin": {
       "options": {
@@ -99,6 +104,7 @@
       }
     }
   },
+  "tui": "fullscreen",
   "autoMode": {
     "environment": [
       "**Trusted repos**: any repository cloned on this machine (GitHub, GitLab, work or personal) — pushing each repo's own work to its configured remotes is fine, except direct pushes to a repo's default branch (e.g. main, master), which need the user's confirmation first. Never create or post to gists (public or secret) — the user does not use them",
