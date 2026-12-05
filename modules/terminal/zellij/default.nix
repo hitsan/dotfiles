@@ -30,14 +30,20 @@ in
         fi
         title+=":%~"
         print -Pn "\e]2;$title\a"
-
-        # Redraw only: keeps the icons other panes in this tab registered.
-        if [[ -n "$ZELLIJ" ]]; then
-          zellij-tab-status
-        fi
       }
       autoload -Uz add-zsh-hook
       add-zsh-hook precmd __dotfiles_title_precmd
+
+      # The tab name only shows the directory, so redraw it when that changes
+      # (and once at startup) rather than on every prompt. Redraw only: keeps
+      # the icons other panes in this tab registered. Backgrounded so cd doesn't
+      # wait on zellij IPC; the script locks the state file, so overlapping
+      # redraws don't corrupt it.
+      if [[ -n "$ZELLIJ" ]]; then
+        function __dotfiles_tab_chpwd() { zellij-tab-status &>/dev/null &! }
+        add-zsh-hook chpwd __dotfiles_tab_chpwd
+        __dotfiles_tab_chpwd
+      fi
     '';
   };
   home.file.".config/zellij/config.kdl".source = ./config.kdl;
