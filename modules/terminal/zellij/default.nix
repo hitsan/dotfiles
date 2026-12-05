@@ -1,6 +1,16 @@
-{ shell, ... }:
+{ config, pkgs, shell, ... }:
+let
+  # The tab-name API other tools call (see scripts/zellij-tab-status.sh); they
+  # look it up on PATH, so this module never names them.
+  zellij-tab-status = pkgs.writeShellApplication {
+    name = "zellij-tab-status";
+    runtimeInputs = [ config.programs.zellij.package pkgs.jq pkgs.util-linux ];
+    text = builtins.readFile ./scripts/zellij-tab-status.sh;
+  };
+in
 {
   programs.zellij.enable = true;
+  home.packages = [ zellij-tab-status ];
 
   programs.${shell} = {
     shellAliases = {
@@ -21,21 +31,9 @@
         title+=":%~"
         print -Pn "\e]2;$title\a"
 
+        # Redraw only: keeps the icons other panes in this tab registered.
         if [[ -n "$ZELLIJ" ]]; then
-          # rename-tab targets the tab by id, not "the caller's own tab" -- resolve
-          # and cache it once per pane so every prompt isn't a list-panes round trip.
-          if [[ -z "$__ZELLIJ_TAB_ID" ]]; then
-            __ZELLIJ_TAB_ID=$(zellij action list-panes -t -j 2>/dev/null | jq -r --arg id "$ZELLIJ_PANE_ID" '.[] | select(.is_plugin==false and (.id|tostring)==$id) | .tab_id')
-          fi
-          if [[ -n "$__ZELLIJ_TAB_ID" ]]; then
-            # Another module may own the tab name (e.g. Claude's status icons); let
-            # it redraw instead of overwriting with the bare directory.
-            if (( $+functions[__dotfiles_tab_rename] )); then
-              __dotfiles_tab_rename
-            else
-              zellij action rename-tab -t "$__ZELLIJ_TAB_ID" "$(basename "$PWD")" 2>/dev/null
-            fi
-          fi
+          zellij-tab-status
         fi
       }
       autoload -Uz add-zsh-hook
