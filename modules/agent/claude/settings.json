@@ -67,8 +67,6 @@
   },
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
-    "draw-io@claude-drawio-skill": true,
-    "typesafe@typesafe-ai": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "autoloop@hitsan": true,
     "tdd@hitsan": true,
@@ -76,18 +74,6 @@
     "tell@hitsan": true
   },
   "extraKnownMarketplaces": {
-    "claude-drawio-skill": {
-      "source": {
-        "source": "github",
-        "repo": "little-hands/claude-drawio-skill"
-      }
-    },
-    "typesafe-ai": {
-      "source": {
-        "source": "github",
-        "repo": "typesafe-ai/skills"
-      }
-    },
     "hitsan": {
       "source": {
         "source": "github",
