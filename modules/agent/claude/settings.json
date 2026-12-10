@@ -70,7 +70,7 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "autoloop@hitsan": true,
     "tdd@hitsan": true,
-    "japanese@hitsan": true,
+    "japanese@hitsan": true
   },
   "extraKnownMarketplaces": {
     "hitsan": {
