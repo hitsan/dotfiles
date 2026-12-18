@@ -1,12 +1,12 @@
 import { expect, test } from 'claude-code/testing'
 
-test('engine events reach the bundled tab script in order, as icons', async ($, on) => {
+test('engine events reach the zellij tab-status API in order, as icons', async ($, on) => {
   const sent: string[] = []
   on('session.surfaces', async () => ({ value: ['terminal'] }) as never)
   let allSent = () => {}
   const fourSent = new Promise<void>(r => (allSent = r))
   on('process.run', async (_$, e) => {
-    expect(e.argv[0]).toMatch(/\/zellij-status\/scripts\/claude-tab-status\.sh$/)
+    expect(e.argv[0]).toBe('zellij-tab-status')
     sent.push(e.argv[1]!)
     if (sent.length === 4) allSent()
     return { value: { exitCode: 0, stdout: '', stderr: '' } } as never

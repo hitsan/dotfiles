@@ -8,13 +8,15 @@ const NEEDS_USER_NOTIFICATIONS = ['permission_prompt', 'elicitation_dialog', 'ag
 let status = IDLE
 let queue: Promise<unknown> = Promise.resolve()
 
-// Chained, not awaited: the tab script runs in event order without holding up the turn.
+// zellij-tab-status is the tab-name API the zellij module puts on PATH; without it
+// (or outside zellij) the call fails and is ignored.
+// Chained, not awaited: the API calls run in event order without holding up the turn.
 // Headless runs (claude -p) inherit the parent's ZELLIJ_PANE_ID, so they must not touch its tab.
 function run($: EngineInterface, icon: string) {
   queue = queue
     .then(async () => {
       if (!(await $.session.surfaces()).length) return
-      await $.process.run([`${$.plugin.root}/scripts/claude-tab-status.sh`, icon], { timeoutMs: 5000 })
+      await $.process.run(['zellij-tab-status', icon], { timeoutMs: 5000 })
     })
     .catch(() => undefined)
 }
