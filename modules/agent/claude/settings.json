@@ -1,6 +1,5 @@
 {
   "permissions": {
-    "defaultMode": "auto",
     "allow": [
       "Read",
       "WebFetch",
@@ -46,7 +45,8 @@
     ],
     "ask": [
       "Bash(gh pr merge:*)"
-    ]
+    ],
+    "defaultMode": "auto"
   },
   "hooks": {
     "PreToolUse": [
@@ -97,5 +97,6 @@
       "**Sensitive data locations & audiences**: credentials under ~/.ssh and ~/.config/gh, .env and other secret files, and any personal or confidential business data; never send it off this machine — not to any repository (PUBLIC or PRIVATE, including the user's own), gists, or third-party services",
       "**Windows host (WSL2)**: when the user asks, reading files under /mnt/<drive>, editing the user's own files there, opening files or URLs with explorer.exe, and installing or upgrading apps from the official winget repository are fine. Deleting files there, uninstalling apps, and changing the registry or environment variables need the user's confirmation first. Never elevate to administrator, change C:\\Windows or Program Files, weaken Defender, firewall or execution policy, run installers downloaded from URLs, or read stored credentials"
     ]
-  }
+  },
+  "model": "claude-opus-5-6"
 }
