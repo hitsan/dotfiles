@@ -20,8 +20,6 @@ Nix Flakes + Home Manager で管理
   init を無条件に書いてよい（`shell/` に集約しない）。
 - それ以外のモジュール同士の連携設定は、使う側のモジュールに置き、
   `lib.mkIf config.programs.<依存先>.enable` で囲む。
-  例: zellij-status mod の `CLAUDE_CODE_PLUGIN_DIRS` は `agent/claude/` に置き、
-  `config.programs.zellij.enable` で条件付けしている。
 
 ## Review guidelines
 
