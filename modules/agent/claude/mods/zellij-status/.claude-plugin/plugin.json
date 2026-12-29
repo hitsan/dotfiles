@@ -1,1 +1,0 @@
-{ "name": "zellij-status", "version": "0.1.0", "description": "Drive the zellij tab status icon from in-process, ordered Claude Code events" }
