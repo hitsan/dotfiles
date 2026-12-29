@@ -3,11 +3,6 @@ let
   link = path: config.lib.file.mkOutOfStoreSymlink "${home}/dotfiles/modules/agent/claude/${path}";
 in
 {
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [
-      "claude-code"
-    ];
-
   programs.claude-code.enable = true;
 
   home.file.".claude/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${home}/dotfiles/modules/agent/AGENTS.md";
